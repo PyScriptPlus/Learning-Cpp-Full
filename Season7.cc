@@ -120,7 +120,7 @@
 
 // Vali chi mishe mesal CPU ma 32 bit bashe vali bekhad yek meghdar 8 bit mesl type char
 // Ya yek meghdar 16 bit ro Manipulation kone? Khob bastegi dare seri haye X86 ke 32 bit hastand
-// Mitunand 8, 16 ro ham be surat mostaghim Manipulation be konand vali khob aheste tar az halati hastesh
+// Mitunand 8, 16 ro ham be surat mostaghim Manipulation bekonand vali khob aheste tar az halati hastesh
 // Ke 32 bit ro Manipulation mikonand
 
 // Manzur az Manipulation (Dast kari) Data ke goftam chiye?
@@ -163,7 +163,7 @@
 // Pas chera momkene amaliyat 8, 16 biti kond tar bashe? 
 // Chand dalil ehtemali vojud darad:
 // Tabdil DataType: Ba'zi az amaliyat ha momkene be tabdil ya gostaresh meghdar niyaz dashte bashan.
-// Statement haye CPU: Ba'zi az Architecture ha baraye andaze haye khas, Statement kar amadi tari daran.
+// Instruction haye CPU: Ba'zi az Architecture ha baraye andaze haye khas, Instruction kar amadi tari daran.
 // Memory va Catch: Data haye kochektar mitunan ba'es beshan tedad bishtari meghdar dar Hafeze Catch ja beshan
 // In hata momkene barname ro sari' tarkone.
 
@@ -181,7 +181,7 @@
 // Numeric Promotion baraye in ast ke tarahan C++ nemikhastand tasavor bekonand ke yek CPU
 // Masalan ba size 32 bit biyad 16 ya 8 bit ro be surat moastaghim Manipulation bekone.
 // Chera nemikhastand tasavor konand?
-// Baraye inke mikhastand behinegi dar sadr kar bashad. sar kar ya'ni (behinegi bala tarin olavit dashte bashe)
+// Baraye inke mikhastand behinegi dar sadr kar bashad. sadr kar ya'ni (behinegi bala tarin olavit dashte bashe)
 
 // Tozih kamel Numeric Promotion: Dar C++ vaghti yek meghdar adadi az Type kochektar
 // Dar yek ebarat estefade mishe, momkene zaban on ro be yek Type adadi bozorg tar tabdil kone
@@ -216,7 +216,7 @@ int main() {
 // Yek estelahi darim: Value-Prserving
 // Har tabdili ke dar Numeric Promotion hast Value-Prserving hastesh ya'ni chi?
 // Ya'ni ba in tabdil ha hich Data i az dast nemire va amn hast.
-// Chera moshkeli pish nemiyad ma'mole dige
+// Chera moshkeli pish nemiyad ma'lome dige
 // Engar ab zarf kochik ro mirizim be zarf bozorg tar pas okeye chenin chizi
 // Overflow ham nadare safe hast. (char 1Byte) Convert --> (int 4Byte)
 
@@ -834,3 +834,94 @@ int main() {
 // Be onvan vorudi dadim be in mas'ale migan: Overload Resolution
 
 /*--------------------------------------------------------------------------------------------------------------------*/
+
+// Mabhas: Tamayoz dadane Function haye Overload shode
+
+// Mikhaym barresi konim ke function haye Overload shode
+// Chetori az ham tafkik mishan ya'ni compiler az koja mifahme
+// Yekja donbale felan Implementation bere va yekjaye dige 
+// Soragh on yeki Implementation bere
+
+// Function haye Overload shode ke be dorosti az ham tafkik nashan
+// Error mide
+// Hala chi ba'es tafkik mishe? Tedad Parameters 2 ta function
+// Va DataType haye 2 ta function bayad az ham motafavet bashan
+
+// Nokte: Type Alias ha mojeb in tafkik nemishe hamchenin
+// Type khoruji function ha ham bae's tafkikeshun nemishe 
+// Hamon type return manzurame
+
+// Mesal:
+/*
+#include <iostream>
+
+int add(int x, int y) {
+	return x + y;
+}
+double add(double x, double y) {
+	return x + y;
+}
+
+int main() {
+
+	std::cout << add(25, 6) << '\n';
+	std::cout << add(456.569, 154.221) << '\n';
+
+	return 0;
+}
+*/
+
+// Injurie error mide: Chon type parameter hashon yekie
+// Goftam type khoruji hamun type return mohem nist 
+/*
+int add(int x, int y) {
+	return x + y;
+}
+double add(double x, double y) {
+	return x + y;
+}
+
+	double add(int x, int y) {
+		return x + y;
+	}
+*/
+
+
+// Error nemide va mojeb tafkik mishe
+// Goftam Type va tedad parameters ha mojeb tafkik mishan
+// Vali Type khoruji mojeb tafkik nemishe
+/*
+	int add(int x, int y) {
+		return x + y;
+	}
+	int add(int x, int y, int z) {
+		return x + y;
+	}
+*/
+
+// Va hamchenin Type Alias ham mojeb tafkik nemishan
+// Mesal:
+/* Error
+typedef int Age;
+
+int add(Age x) {;}
+int add(int x) {;}
+*/
+
+// Mesal dige: Mojeb tafkik nemishe
+/* Error
+int add(int x) {;}
+int add(const int x) {;}
+*/
+
+// Mesal dige: Mojeb tafkik nemishe
+/* Error
+int add(int x) {;}
+double add(int x) {;}
+*/
+
+// Rah hal code bala? Avaz kardan esmeshon
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+// Mabhas: Ebham dar tamayoz function ha
