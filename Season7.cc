@@ -1284,3 +1284,91 @@ int main() {
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 // Mabhas: Multiple template types
+
+// In code ro bebin compiler nemishe error mide:
+/*
+template <typename T>
+T max(T x, T y) {
+	return (x > y) ? x : y;
+}
+
+int main() {
+
+	max(2, 3.5); // Error
+
+	return 0;
+}
+*/
+
+// Chera error? Ma dar function call darim 2 ta Argument mokhtalef pass midim va Syntax ke
+// Estefade kardim deduction ast
+// Vali in T tanha mitune yek type ro Represent kone ama ma darim 2 ta type mifrestim
+// int, double inja compiler gij mishe
+// Rah hal?
+
+// Rah hal ineke biaym mesal 2 ro cast konim mesl:
+// max(static_cast<double>2, 3.5);
+
+// Chon dar deduction az Numeric Promotion khabari nist
+// Ya mitunim be jaye Deduction az Angle estefade konim ke in int 2 biyad
+// Promot beshe be double
+// max<double>(2, 3.5);
+
+// Vali agar bekhaym az int va double baham estefade konim bayad
+// Az 2 ta Template Type estefade konim
+// Va hata mitunim az in bishtar az ta'rif konim estefade konim
+
+// Mesal:
+/*
+template <typename T, typename U>
+T add(T x, U y) {
+	return x + y;
+}
+// max<double, int>(53.6, 10); // Output --> 63.6
+*/
+// Vali agar ja be ja mineveshtim
+// max<int, double>(2, 3.5); // Output --> 5
+// Ghesmat a'shar az dast miraft
+
+// Yek bahsi dashtim be name taghadom Operator ha ya'ni dar mohasebe
+// 2 Ta operand yekish int va dige double bod kodum type mishod natije?
+// Ma'lome double olaviyat balatari dare
+
+// Khob ghazie chie? in return x + y; double ro result karde
+// Vali chon T ro ba int dar nazar gerftim tabdil shode be int
+// Ghesmat a'shar az beyn rafte ba int return shode
+
+// Rah hal (Tosie nemishe)? Biaym ja be ja benevisim type haro mesl
+// max<double, int>(53.6, 10); // Output --> 63.6
+// In Syntax shayad dar ayande moshkel be vojud biyare
+
+// Rah hal dovvom (Pishnahad mikonamesh)? Type return ro auto dar nazar begirim
+// Mesal:
+
+#include <iostream>
+
+template <typename T, typename U>
+auto add(T x, U y) {
+	return x + y;
+}
+
+int main() {
+
+	std::cout << add(5, 6.3) << '\n';
+
+	return 0;
+}
+
+// Ya mitunim kolan agar Standard C++20 ya bala tar bod
+// Kolan auto dar nazar begirim
+// Chon farghi nadarand yeki hastand
+
+// Esm in ravesh ham hast: Abbreviated function template
+
+// Mesal codi:
+// C++20
+auto max(auto x, auto y) {
+	return (x > y) ? x : y;
+}
+
+// End Project Season 8 .........................
