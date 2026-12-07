@@ -1134,3 +1134,58 @@ print(); // char
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 // Mabhas: Template
+
+// In mabhas kheyli mohem ast
+// In bahs dar zban haye dige mesl C#, Java, va ... vojud darad
+// Be esm Generic in mafhum generic az Template C++ be ers borde shode
+// Chenin chizi dar zaban C vojud nadare
+// Mesal: Man yek function mikham Maximum beyn 2 ta adad ro bargadune
+/*
+int max(int x, int y){
+	return (x > y) ? x : y;
+}
+*/
+// Vali man ham int mikham ham double
+// Mitunin yek function max baraye double ham overload konim
+/*
+double max(double x, double y) {
+	return (x > y) ? x : y;
+}
+*/
+
+// 2 Ta function neveshtim Implementation shon yekie har chand ba Overloading
+// Moshkel duplicate ro hal kardim
+// Vali Overloading baraye in kar nist
+// Overloading baraye zamani ast ke Implementation ha fargh bekone vali dar in mesal
+// Implementation ha yeksan ast va in chiz khobi nist
+// Ghabeliyat negah dari barname ro miyare payin
+// Farz kon 5 ta Function in shekli darim Implementation shon yekie farda age khastim
+// Yek taghiri bedim bayad hame ro yeki yeki taghir bedim va in moshkele 
+// Va zaman bar ast.
+
+// Rah hal chie? zaban C++ yek Feature dare be esm Template
+// Ke miyad yek function misazim ba'ad ba har Type ke khastim mitunim
+// On function ro call konim
+// Natije hamun Copy Paste hast vali khod Compiler inaro anjam mide
+
+// Chejurie estefadash? Be jaye DataType yek Harfi ro mizarim harchi dos dari
+// Az ghadim rasme Harf T, U  va .. injuri mizashtan
+// Vali hamechi mituni bezari hata yek kalame mesl: Mohammad
+/*
+T maximum(T x, T y) {
+	return (x > y) ? x : y;
+}
+*/
+// Khob in code balayi ro didi bayad ghablesh T ro ta'rif konim
+// Mesal:
+
+template <typename T>
+T maximum(T x, T y) {
+	return (x > y) ? x : y;
+}
+// Be ini ke neveshtim migan: Template parameter declaration
+// Hala baraye call kardan chenin Functioni da jalaseye ba'adi mipardazim
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+// Mabhas: Template Instantiation
