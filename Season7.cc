@@ -1178,14 +1178,109 @@ T maximum(T x, T y) {
 */
 // Khob in code balayi ro didi bayad ghablesh T ro ta'rif konim
 // Mesal:
-
+/*
 template <typename T>
 T maximum(T x, T y) {
 	return (x > y) ? x : y;
 }
+*/
 // Be ini ke neveshtim migan: Template parameter declaration
 // Hala baraye call kardan chenin Functioni da jalaseye ba'adi mipardazim
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 // Mabhas: Template Instantiation
+
+// Dar in jalase mikhaym yad begirim chejuri az in Template Function ha estefade konim
+// Nokte: Function Template ha dar vaghe Function nistand codeshun be surat mostaghim
+// Compile nemishe dar vaghe kar Function Template ine ke khodeshun Function misazan
+
+// Berim baraye call kardan Function Template
+/*
+#include <iostream>
+
+template <typename T>
+T max(T x, T y) {
+	return (x > y) ? x : y;
+}
+
+int main() {
+
+	// max<type>(arg1, arg2);
+	int maxNumber = max<int>(5, 9);
+	std::cout << maxNumber << '\n';
+
+	return 0;
+}
+*/
+
+// Zamani ke Compiler ino mibine: max<int>(5,9)
+// Mire khod function max ro ham barresi mikone va azash estefade mikone
+// Chenin chizi misazi: int max(int, int)
+// Be in prose migan:
+// Function Template Instantiation
+// Compiler age bekham daghigh tar begam chenin codi baraye ma tolid mikone:
+/*
+template <typename T>
+T max(T x, T y);
+
+template<>
+double max<double>(double x, double y) {
+	return x + y;
+}
+*/
+// in max ro call koni ejra mishe bedon moshkel
+
+// Code ke bala neveshtim yek namayesh mafhumi az etefaghi ke hengham
+// Function Template Instantiation rokh midahad
+// Ya'ni compiler ba jay gozin kardan T ba double noskhe makhsus on ra tolid mikone
+
+// Nokte: Code bala khoruji vagheyi Compiler nist serfan baraye dark behtar, farayand ra
+// Shabih sazi mikonad
+
+// Ama chera chenin Syntaxi ro mishe toye C++ piyade kard aslan chie?
+// Esmesh: Explicit Template Specialization
+// Ya'ni barname nevis khodesh tek piyade sazi ekhtesasi baraye yek Type moshakhasi
+// Minevisad.
+// Karbord dar kojas?
+// Library haye omumi C++, Serialization va tabdil data
+// Generic Programming, Piyade sazi raftar motafavet baraye yek type khas dar
+// Class Template ha
+
+// Khob mored ba'adi bar gardim soragh Template khodemun:
+/*
+#include <iostream>
+
+template <typename T>
+T max(T x, T y) {
+	return (x > y) ? x : y;
+}
+
+int main() {
+
+	std::cout << max<int>(5,9) << '\n';
+	std::cout << max<double>(5.4,9.6) << '\n';
+
+	// Mored ba'adi yek chizi darim be name
+	// Template Argument deduction
+	// Ke zaman Call lazem nist type ro begi compiler az roye Argument ha mifahme
+	// Mesl:
+	std::cout << max<>(45.47f,1244.96f) << '\n';
+	// OR
+	std::cout << max(25,24) << '\n';
+	// 2 tash yekie
+
+	return 0;
+}
+*/
+
+// Toye bahs Template ha ham Conversion ha kar mikone ya'ni on float miyad promote mishe
+// Be double: max<>(25.6, 145.3f);
+
+// Mored akhar: Baraye inke Template ke sakhti dar code file dige estefade koni
+// Compiler --> TU bayad Definition sho bebine
+// Baraye hamin dar Header file Template haro ta'rif mikonim
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+// Mabhas: Multiple template types
