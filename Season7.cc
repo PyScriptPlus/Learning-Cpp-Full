@@ -925,3 +925,137 @@ double add(int x) {;}
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 // Mabhas: Ebham dar tamayoz function ha
+
+// Yek mesal mizanam darbare Overload ba'ad tozih midam
+/*
+#include <iostream>
+
+void print(int x) {
+	std::cout << x << '\n';
+	return;
+}
+void print(double x) {
+	std::cout << x << '\n';
+	return;
+}
+
+int main() {
+	print('a');
+	print(5L); // Error payin migam dalilesho
+	return 0;
+}
+*/
+// Dar in mesal bala hich parameters vojud nadare ke Type parameters hash 
+// Char va Long bashe
+
+// Inja compiler miyad ghava'ed Type Conversion ro be kar migire
+// Vaghti function ro Overload mikonim ba chenin meghdar ha 
+// Hala compiler ba 3 ta result mitune ro be ro beshe
+// Compiler miyad in Argument hayi ke ma pass dadim be Function
+// Bayad beyn chand function
+// Function montabegh sho peyda kone ke 3 ta halat dare:
+// Halat avval: Compiler hich Function montabeghi ro peyda nemikone
+// Halat dovvom: Compiler yedune Function montabegh peyda mikone
+// Halat sevvom: Compiler bish az yek function montabegh peyda mikone
+
+// Dar halat avval ke peyda nemishe soragh ghadam ba'adi mire convert ina
+// Ke onam nashod shayad errori bede chon peyda nemishe
+// Halat dovvom behtarin halat ast moshkeli nadare
+// Halat sevvol Compiler gij mishe va error mide
+
+// Inayi ke goftam halat ha behesh migan:
+// The argument matching sequence
+
+// In prose shamel 6 ghadam ast yekja kamel migam:
+// Ghadam 1: Compiler donbale functioni migarde ke Type argument hayi ke pass
+// Dadim daghighan montabegh parameters on function bashe
+
+// Ghadam 2: Agar hich entebagh daghighi peyda nashod compiler say mikone 
+// Ba e'mal Numeric Promotion roye Argument hayi ke pass be yek function montabeghi berese
+// Mesl char be int 
+// Agar ghadam 2 javab nadad 
+
+// Ghadam 3: compiler say mikone dast be Numeric Conversion bezane farz kon
+// Function on bala int nist faghat double ro darim on character 'a' mire be int
+// Chon ghadam dovvom Promotion hast mibine chizi nist miyad Convert mishe be double
+// Agar ghadam sevvom ham javab nadad
+
+// Ghadam 4: ke compiler miyad say mikone yek entebagh az tarigh
+// User-define conversion peyda bekone ke ma hanuz dar moredesh nakhundim
+// Marbot be class ha ast ke ba estefade az class baraye khodet conversion dorust mikone (Ayande)
+
+// Ghadam 5: Agar compiler az ghadam 4 be natije narese be in bakhsh miyad ke compiler say mikone
+// Yek entebagh az tarigh ellipsis peyda bekone ke inam nakhundim dar (ayande)
+
+// Ghadam 6: Compiler chareyi dige nadare Error :D
+
+// Man 3 halat neveshtam baraye Compiler ke bayad barresi kone 
+// Function montabegh sho peyda kone halat sevvom esmesh:
+// Ambiguous overload Resolution
+// Ya be ekhtesar
+// Ambiguous overload
+
+// Ya'ni ebham dar entekhab function monaseb
+
+// Dar C++ vaghti yek Function call ba chand function overload shode motabeghat dashte bashe
+// Compiler natavanad behtarin gozine ra be surat ghati entekhab konad, Error
+// Ambiguous Call rokh mide
+
+// Mesl mesal codi bala:
+/*
+#include <iostream>
+
+void print(int x) {
+	std::cout << x << '\n';
+	return;
+}
+void print(double x) {
+	std::cout << x << '\n';
+	return;
+}
+
+int main() {
+	print(5L); // Error 
+	return 0;
+}
+*/
+
+// Biya 6 ghadam morur konim error ro peyda konim jaryanesh chie?
+
+// Ghadam 1: Donbale function montabegh esh hast: print(long) ke in nist
+// Ghadam 2: Be promotion mirese ke nemishe Type long ro promotion kard
+// Ghadam 3: Numeric Conversion ke dar in ghadam mitune
+// 2 Ta entebagh peyda kone:
+// Integral to Integral: ke be donbale print(int) mire
+// Integral to floating-point: inja ham mire be donbale print(double)
+
+// Compiler ba 2 ta entebagh ro be ro mishe chareyi nadare joz error
+// Va error Compile-Time hast fix kardanesh rahate
+// Mitunim ya functioni ba parameter long benevisim
+// Ya 5L ro cast konim
+/*
+#include <iostream>
+
+void print(int x) {
+	std::cout << x << '\n';
+	return;
+}
+void print(double x) {
+	std::cout << x << '\n';
+	return;
+}
+void print(long long x) {
+	std::cout << x << '\n';
+	return;
+}
+
+int main() {
+	print((int)5L); // Ez
+	print(5LL); // Ez
+	return 0;
+}
+*/
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+// Mabhas: Argument haye pish farz
