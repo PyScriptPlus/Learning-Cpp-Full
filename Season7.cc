@@ -1059,3 +1059,78 @@ int main() {
 /*--------------------------------------------------------------------------------------------------------------------*/
 
 // Mabhas: Argument haye pish farz
+
+// Khob bahs default Argument kheyli sade hast
+// Yek meghdar default baraye parameter mituni dar nazar begiri
+// Mesal:
+/*
+#include <iostream>
+
+void print(int x, int y = 10) {
+	std::cout << x << '\n' << y << '\n';
+	return;
+}
+
+int main() {
+
+	print(1, 2); // Output --> 1 2
+	print(3); // Output --> 3 10
+
+	return 0;
+}
+*/
+// Meghdar nadi miyad meghdar default sho meghdar dahi mikone
+// Va inke baraye Default Argument faghat az Syntax mosavi mishe estefade kard
+
+// So'al che zamani az in Argument pish farz estefade konim?
+// Zamani ke meghdar yek chiz ma'lome vali mishe tavasot karbar taghir dad
+// Mesal:
+/*
+void openLogFile(std::string fileName = "default.log") {
+	return;
+}
+*/
+
+// Mishe baraye bish az 1 parameters ham estefade kard
+/*
+void print(int x = 10, int y = 20, int z) {
+	return;
+}
+
+print( , ,3); // Error chenin syntaxi ghabol nemikone C++
+*/
+
+// Rah hal: Oni ke niyaz dare be meghdar ro avval benvisi hal mishe
+// void print(int z ,int x = 10, int y = 20)
+
+// Mored ba'adi: Vaghti ham definition function ro dari ham bayad Forward Declaration
+// Koni in Default Argument ham mitune dar define function neveshte beshe va ham dar
+// Forward Declaration
+// Ama ham zamanm dar 2 tash nemitune bashe Error mide
+// Faghat dar yeki mitune bashe
+// Agar niyazi be Default Argument dar chand ta file dari
+// Forward function ro ba Default Argument esh dar Header File gharar bede
+// Va define esh bedon Default Argument har ja dos dari bezar mesal: main.cc
+// Ya inke faghat definition function ro ba inline gharar bedi dar Header File
+
+// Mored akhar: Ma mitunim function hayi ke Default Argument darand ro ham
+// Overload konim baraye mesal:
+/*
+void print(std::string str) {
+	return;
+}
+
+void print(char ch = 'b') {
+	return;
+}
+
+print("Hello"); // string
+print('A'); // char
+print(); // char
+*/
+
+// Chera akhari char shod? chon Default Argument ro tanha char dasht
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+
+// Mabhas: Template
